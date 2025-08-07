@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Budget Tracker</h1>
+
+    <!-- 🔘 Button to view all transactions -->
+    <div style="text-align: right; margin-bottom: 10px;">
+      <a href="view.html">
+        <button style="background: #007bff; color: white;">All Transactions</button>
+      </a>
+    </div>
+
+    <!-- Transaction Input Form -->
+    <form id="transactionForm">
+      <input type="text" id="description" placeholder="Description" required>
+      <input type="number" id="amount" placeholder="Amount (use - for expense)" required>
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+      <button onclick="filterTransactions('all')">All</button>
+      <button onclick="filterTransactions('income')">Income</button>
+      <button onclick="filterTransactions('expense')">Expense</button>
+    </div>
+
+    <!-- Transaction Table -->
+    <table id="transactionTable">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Type</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <!-- Summary Totals -->
+    <div class="summary">
+      <p>Total Income: <span id="totalIncome">0</span></p>
+      <p>Total Expense: <span id="totalExpense">0</span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

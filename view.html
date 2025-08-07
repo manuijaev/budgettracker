@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Transactions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Transaction History</h1>
+
+    <table id="transactionTable">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="summary">
+      <p>Total Income: <span id="totalIncome">0</span></p>
+      <p>Total Expense: <span id="totalExpense">0</span></p>
+    </div>
+  </div>
+
+  <script>
+    function getTransactionsFromCookies() {
+      const match = document.cookie.match(/(^| )transactions=([^;]+)/);
+      if (match) {
+        try {
+          return JSON.parse(match[2]);
+        } catch (e) {
+          return [];
+        }
+      }
+      return [];
+    }
+
+    function displayTransactions(transactions) {
+      const tbody = document.querySelector('#transactionTable tbody');
+      tbody.innerHTML = '';
+
+      let totalIncome = 0;
+      let totalExpense = 0;
+
+      transactions.forEach(t => {
+        const row = document.createElement('tr');
+        const type = t.amount >= 0 ? 'Income' : 'Expense';
+        if (t.amount >= 0) totalIncome += t.amount;
+        else totalExpense += Math.abs(t.amount);
+
+        row.innerHTML = `
+          <td>${t.description}</td>
+          <td>${t.amount}</td>
+          <td>${type}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      document.getElementById('totalIncome').textContent = totalIncome.toFixed(2);
+      document.getElementById('totalExpense').textContent = totalExpense.toFixed(2);
+    }
+
+    const transactions = getTransactionsFromCookies();
+    displayTransactions(transactions);
+  </script>
+</body>
+</html>
